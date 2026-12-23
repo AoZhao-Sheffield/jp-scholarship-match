@@ -1,0 +1,30 @@
+name: 每周检查官网
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # 周一 9:00（日本时间）
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py
+      - name: 有改动时开 Issue
+        if: ${{ hashFiles('report.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s report.md ]; then
+            head -c 60000 report.md > body.md
+            gh issue create --title "官网改动 $(TZ=Asia/Tokyo date +%F)" --body-file body.md
+          fi
+      - name: 保存检查结果
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/status.json
+          git diff --cached --quiet || (git commit -m "更新官网检查结果" && git push)
