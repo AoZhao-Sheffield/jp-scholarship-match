@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>在日留学生奖学金查询</title>
+<meta name="description" content="填几项条件，查出自己能申请的日本奖学金，以及不能申请的原因。覆盖国费、地方政府和民间财团，任何学校和国籍都能用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fd6'/%3E%3Cpath d='M9 7l7 9 7-9M16 16v10M10 17h12M10 21h12' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<script>try{if(localStorage.getItem('jp-scholarship-v1theme')==='"dark"')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="head"><h1>在日留学生奖学金查询</h1><nav><button type="button" data-open="guide">使用指南</button><button type="button" data-open="talk">反馈与合作</button></nav><button type="button" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12h2.5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><span></span></button></div>
+  <p id="lead">先填三项就能看结果，补充得越多越准。</p>
+  <form id="form" autocomplete="off">
+    <label>学历<select id="level"><option value="">不限</option></select></label>
+    <label>年龄<input id="age" type="number" inputmode="numeric" min="15" max="70" placeholder="如 24"></label>
+    <label>国籍或地区<select id="nation"><option value="">不限</option></select></label>
+    <details id="extra"><summary>更多条件<span></span></summary><div>
+    <div class="field"><label for="school">学校</label><div class="combo"><input id="school" role="combobox" aria-expanded="false" aria-controls="school-list" aria-autocomplete="list" placeholder="中文、日文或英文"><ul id="school-list" role="listbox" aria-label="学校" hidden></ul></div></div>
+    <label>学校所在地<select id="pref"><option value="">不限</option></select></label>
+    <label>年级<select id="year"><option value="">不限</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>现在的情况<select id="stage"><option value="">不限</option><option value="in">已在日本</option><option value="pre">来日前</option></select></label>
+    <label>专业<select id="field"><option value="">不限</option></select></label>
+    <label>日语能力<select id="jp"><option value="">不确定</option><option value="y">可以日常交流</option><option value="n">还不行</option></select></label>
+    <label>性别<select id="gender"><option value="">不填</option><option value="f">女</option><option value="m">男</option></select></label>
+    <label>现有奖学金（万日元/月）<input id="overlap" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="没有就不填"></label>
+    </div></details>
+  </form>
+  <p class="priv"><span>条件只保存在你的浏览器里。</span><button type="button" id="clear">清空条件</button><button type="button" id="forget" hidden></button></p>
+</header>
+<main>
+  <section class="band cal" aria-label="各月截止数量">
+    <h2 id="sum" aria-live="polite">正在读取数据…</h2>
+    <div id="months"></div>
+  </section>
+  <section class="band">
+    <div class="tabs" role="group" aria-label="显示范围"><button type="button" data-tab="yes">可以考虑 <b></b></button><button type="button" data-tab="no">不能申请 <b></b></button><button type="button" data-tab="star">收藏 <b></b></button></div>
+    <div class="bar">
+      <input id="q" type="search" placeholder="搜索名称" aria-label="搜索财团或奖学金名称">
+      <select id="sort" aria-label="排序"><option value="date">按截止时间</option><option value="pay">按金额</option><option value="rate">按录取率</option></select>
+    </div>
+    <div class="chips quick" role="group" aria-label="快速筛选"><button type="button" data-chip="direct">自己申请</button><button type="button" data-chip="noitv">只有书面审查</button><button type="button" data-chip="open">正在募集</button><button type="button" data-chip="sure">条件全符合</button></div>
+    <div id="why" class="chips" role="group" aria-label="按原因筛选" hidden></div>
+    <p id="cal-all" hidden><button type="button" data-ics="all">把收藏的截止日加进日历</button></p>
+    <ol id="list"></ol>
+    <button type="button" id="more" hidden></button>
+  </section>
+</main>
+<footer class="band">
+  <h2>用之前请看</h2>
+  <ul>
+    <li>时间按往年的募集期推算，写「前后」的只是大概。申请前以官网当年的募集要项为准。</li>
+    <li>学校推荐类要先过校内选拔。校内截止通常比这里的时间早，请尽早问留学生窗口。</li>
+    <li>按年发放的金额换算成了每月金额。录取数是资料里最近一次的结果，部分是各学历合计。</li>
+    <li>没有收录学费减免、学校自己的奖学金和博士支援项目（SPRING 等），这些请看自己学校的网站。</li>
+  </ul>
+  <p id="src"></p>
+</footer>
+<div id="peek" hidden><span></span><button type="button">查看结果</button></div>
+<div id="toast" role="status" hidden><span></span><button type="button">撤销</button></div>
+<dialog id="guide" aria-labelledby="guide-t">
+  <div class="dh"><h2 id="guide-t">使用指南</h2><button type="button" data-close>关闭</button></div>
+  <h3>怎么查</h3>
+  <ol>
+    <li>先填学历、年龄和国籍。学校、专业等在「更多条件」里，不填的项目不会用来排除。</li>
+    <li>看「可以考虑」。「完全符合」是填过的条件都对上了；「要确认」是还有几条要你自己核对。</li>
+    <li>点奖学金名称，展开看金额、年龄、募集时间和录取人数，再打开官网看当年的募集要项。</li>
+    <li>展开后有「要自己确认」的条件，逐条点「符合」或「不符合」，结果会跟着更新并保存。</li>
+    <li>点星形收藏，在「收藏」里集中查看，并可以把截止日加进日历，到期前会提醒。</li>
+  </ol>
+  <h3>更多用法</h3>
+  <ul>
+    <li>点月份柱子，只看那个月截止的项目。再点一次取消。</li>
+    <li>在「不能申请」里点「只差一条」，可以看到哪些项目只有一个条件不符。</li>
+    <li>已经在领奖学金的，在「更多条件」里填每月金额，会按能否同时领来判断。</li>
+  </ul>
+  <h3>常见说法</h3>
+  <dl>
+    <dt>学校推荐</dt><dd>不能直接向财团申请，要先通过学校选拔。学校的截止时间通常更早，请问留学生窗口。</dd>
+    <dt>自己申请</dt><dd>按财团要求直接提交材料。</dd>
+    <dt>指定学校</dt><dd>财团只收部分学校的学生。名单没有公开时，要问学校。</dd>
+    <dt>「前后」</dt><dd>按往年时间推算的大概日期，不是确定的截止日。</dd>
+  </dl>
+</dialog>
+<dialog id="talk" aria-labelledby="talk-t">
+  <div class="dh"><h2 id="talk-t">反馈与合作</h2><button type="button" data-close>关闭</button></div>
+  <p>发现数据有误、想补充奖学金，或者愿意一起维护、翻译，都可以告诉我们。</p>
+  <form id="talk-form">
+    <label>类型<select id="talk-type"><option>数据有误</option><option>补充奖学金</option><option>功能建议</option><option>合作或参与维护</option></select></label>
+    <label>内容<textarea id="talk-text" rows="6" maxlength="3000" required></textarea></label>
+    <p class="note">内容会公开显示在 GitHub 上，请不要写姓名、电话、学号等个人信息。</p>
+    <div class="send"><button type="submit" id="talk-send">去 GitHub 提交</button><button type="button" id="talk-mail" hidden>发邮件</button><button type="button" id="talk-copy">复制内容</button></div>
+    <p class="note" id="talk-msg" role="status"></p>
+  </form>
+</dialog>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="token" content="__TOKEN__">
+<title>后台管理：在日留学生奖学金查询</title>
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem('jp-scholarship-v1theme')==='"dark"')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="band top">
+  <div class="head"><h1>后台管理</h1><nav><a href="./" target="_blank">预览网站</a><button type="button" id="theme2">夜间</button></nav></div>
+  <p id="info" class="note">正在读取…</p>
+</header>
+<main class="band">
+  <div class="tabs" role="group" aria-label="页面"><button type="button" data-page="items">奖学金 <b></b></button><button type="button" data-page="sites">官网检查 <b></b></button><button type="button" data-page="set">设置</button><button type="button" data-page="back">备份</button></div>
+  <section id="p-items">
+    <div class="bar three"><input id="q" type="search" placeholder="搜索机构、名称或编号" aria-label="搜索"><select id="todo" aria-label="筛选"></select><button type="button" class="main" id="add">新增</button></div>
+    <p id="count" class="note" role="status"></p>
+    <ul id="rows"></ul>
+  </section>
+  <section id="p-sites" hidden>
+    <p id="site-info"></p>
+    <p class="send"><button type="button" class="main" id="run">现在检查</button></p>
+    <p id="job" class="note" role="status"></p>
+    <div id="sites"></div>
+  </section>
+  <section id="p-set" hidden>
+    <form id="site-form"><label>GitHub 仓库<input id="s-repo" placeholder="用户名/仓库名"></label><label>反馈邮箱<input id="s-email" type="email" placeholder="不填就不显示"></label></form>
+    <p class="note">邮箱会对所有访客公开。仓库用来接收反馈，放在 GitHub Pages 上时可以不填。</p>
+    <p class="send"><button type="submit" class="main" form="site-form">保存设置</button></p>
+  </section>
+  <section id="p-back" hidden><p class="note">每次保存前自动备份，保留最近 50 份。</p><ul id="backs"></ul></section>
+</main>
+<dialog id="edit" aria-labelledby="edit-t"><form id="ef" novalidate>
+  <div class="dh"><h2 id="edit-t"></h2><button type="button" id="cancel">关闭</button></div>
+  <div id="fields"></div>
+  <p id="err" role="alert"></p>
+  <div class="foot"><button type="submit" class="main">保存</button><button type="submit" name="checked" value="1">保存并记为今天核对过</button><button type="button" id="copy">复制为新项目</button><button type="button" id="del">删除</button></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="ask-t"><h2 id="ask-t"></h2><p id="ask-p"></p><div class="send"><button type="button" class="main" id="ask-y"></button><button type="button" id="ask-n">取消</button></div></dialog>
+<div id="toast" role="status" hidden><span></span></div>
+<script src="rules.js"></script><script src="admin.js"></script>
+</body>
+</html>

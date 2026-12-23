@@ -1,0 +1,2 @@
+# GitHub Pages 只发布网站本身，不发布后台和测试
+exclude: [tools, tests, local]

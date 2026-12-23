@@ -1,0 +1,6 @@
+local/
+__pycache__/
+.DS_Store
+*.pdf
+report.md
+body.md
